@@ -19,10 +19,7 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false,
-    
-    // الحل هنا: شيلنا الـ baseUrl خالص عشان الـ nodenext مش بيحبها، 
-    // واستبدلناها بـ paths صريحة ومدعومة بالكامل
+    "noFallthroughCasesInSwitch": false,    
     "paths": {
       "@/*": ["./src/*"]
     }
