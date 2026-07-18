@@ -1,4 +1,6 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { BeforeInsert, Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import * as bcrypt from 'bcrypt';
+import { Exclude } from "class-transformer";
 
 @Entity()
 export class User{
@@ -12,6 +14,7 @@ export class User{
   email: string;
 
   @Column()
+  @Exclude()
   password: string;
 
   @CreateDateColumn()
@@ -22,4 +25,9 @@ export class User{
 
   @DeleteDateColumn()
   deleted_at: Date;
+
+  @BeforeInsert()
+  async hashingPassword() {
+    this.password = await bcrypt.hash(this.password, 10); 
+  }
 } 
