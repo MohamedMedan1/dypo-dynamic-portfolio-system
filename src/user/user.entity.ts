@@ -1,6 +1,7 @@
-import { BeforeInsert, Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { BeforeInsert, Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import * as bcrypt from 'bcrypt';
 import { Exclude } from "class-transformer";
+import { Profile } from "@/profile/profile.entity";
 
 @Entity()
 export class User{
@@ -16,6 +17,10 @@ export class User{
   @Column()
   @Exclude()
   password: string;
+
+  @OneToOne(() => Profile)
+  @JoinColumn()
+  profile:Profile;
 
   @CreateDateColumn()
   created_at: Date;

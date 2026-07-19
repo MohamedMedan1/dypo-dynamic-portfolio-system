@@ -3,15 +3,22 @@ import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { SignupDto } from '@/auth/dtos/signup.dto';
+import { ProfileService } from '@/profile/profile.service';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(User) private readonly userRepository: Repository<User>,
+    private readonly profileService: ProfileService
   ) {}
 
   async findOne(id: string): Promise<User | null> {
-    const user = await this.userRepository.findOneBy({ id });
+    const user = await this.userRepository.findOne({
+      where: { id },
+      relations: {
+        profile:true
+      }
+    });
 
     if (!user) {
       throw new NotFoundException('There is no user with that id');
@@ -20,8 +27,12 @@ export class UserService {
     return user;
   }
 
-  async create(data: SignupDto): Promise<User | null> {
+  async create(data: SignupDto): Promise<User> {
     const user = this.userRepository.create(data);
+
+    const profile = await this.profileService.createProfile(`Hi, my name is ${user.name.split(" ")[0]}`);
+
+    user.profile = profile;
 
     await this.userRepository.save(user);
 
