@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { ProfileModule } from './profile/profile.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { SkillModule } from './skill/skill.module';
+import { ProjectModule } from './project/project.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { SkillModule } from './skill/skill.module';
     ProfileModule,
     CloudinaryModule,
     SkillModule,
+    ProjectModule,
   ],
   controllers: [],
   providers: [],
