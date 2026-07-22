@@ -8,6 +8,7 @@ import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { SkillModule } from './skill/skill.module';
 import { ProjectModule } from './project/project.module';
 import { ContactModule } from './contact/contact.module';
+import { CertificateModule } from './certificate/certificate.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { ContactModule } from './contact/contact.module';
     SkillModule,
     ProjectModule,
     ContactModule,
+    CertificateModule,
   ],
   controllers: [],
   providers: [],
