@@ -9,15 +9,15 @@ import { ProfileService } from '@/profile/profile.service';
 export class UserService {
   constructor(
     @InjectRepository(User) private readonly userRepository: Repository<User>,
-    private readonly profileService: ProfileService
+    private readonly profileService: ProfileService,
   ) {}
 
   async findOne(id: string): Promise<User | null> {
     const user = await this.userRepository.findOne({
       where: { id },
       relations: {
-        profile:true
-      }
+        profile: true,
+      },
     });
 
     if (!user) {
@@ -30,7 +30,9 @@ export class UserService {
   async create(data: SignupDto): Promise<User> {
     const user = this.userRepository.create(data);
 
-    const profile = await this.profileService.createProfile(`Hi, my name is ${user.name.split(" ")[0]}`);
+    const profile = await this.profileService.createProfile(
+      `Hi, my name is ${user.name.split(' ')[0]}`,
+    );
 
     user.profile = profile;
 
@@ -41,6 +43,21 @@ export class UserService {
 
   async findOneByEmail(email: string): Promise<User | null> {
     const user = await this.userRepository.findOneBy({ email });
+
+    if (!user) {
+      throw new NotFoundException('There is no user with that email');
+    }
+
+    return user;
+  }
+
+  async findOneByName(name: string): Promise<User | null> {
+    const user = await this.userRepository.findOneBy({ name });
+    
+    if (!user) {
+      throw new NotFoundException('There is no user with that name');
+    }
+
     return user;
   }
 
